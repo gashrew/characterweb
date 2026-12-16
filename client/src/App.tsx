@@ -9,6 +9,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { BookProvider } from "./contexts/BookContext";
 import Home from "./pages/Home";
 import { QuickView } from "./components/QuickView";
+import { AppUpdatePrompt } from "./components/AppUpdatePrompt";
 import { useState } from "react";
 
 import { initialViewMode, setViewMode, type ViewMode } from "./lib/viewMode";
@@ -20,6 +21,7 @@ function App() {
       <ThemeProvider defaultTheme="dark">
         <BookProvider>
           <TooltipProvider>
+            <AppUpdatePrompt />
             <Toaster
               position={mode === "quick" ? "top-center" : "bottom-right"}
               duration={mode === "quick" ? 2200 : undefined}
